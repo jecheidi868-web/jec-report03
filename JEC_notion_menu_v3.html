@@ -1,0 +1,396 @@
+
+<h2 class="sr-only">JEC Notion 介面需求點單問卷 v3 — 各部門勾選功能與痛點並自動排序優先級，送出後由營運整合彙整。</h2>
+
+<div style="padding: 2rem 0 1rem;">
+
+<div style="margin-bottom: 2rem;">
+  <p style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; margin: 0;">
+    請選擇你的部門，勾選你希望在 Notion 介面看到的功能。<br>
+    <strong style="font-weight: 500; color: var(--color-text-primary);">勾選的順序就是優先順序</strong> — 第一個勾的就是最重要的，系統會自動記錄。<br>
+    <span style="color: var(--color-text-tertiary);">最後有備註欄可以填寫額外需求（不保證許願成功，但會盡力向廠商溝通）</span>
+  </p>
+</div>
+
+<div style="margin-bottom: 2rem;">
+  <p style="font-size: 12px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px;">步驟一：選擇你的部門 / 角色</p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;" id="dept-grid">
+    <button class="dept-btn" data-dept="PM" onclick="selectDept('PM')" style="padding: 14px 10px; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); cursor: pointer; text-align: left;">
+      <div style="font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); margin-bottom: 3px; font-family: var(--font-mono);">CEO / PM</div>
+      <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary);">設計總監 · 專案經理</div>
+    </button>
+    <button class="dept-btn" data-dept="ID" onclick="selectDept('ID')" style="padding: 14px 10px; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); cursor: pointer; text-align: left;">
+      <div style="font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); margin-bottom: 3px; font-family: var(--font-mono);">ID</div>
+      <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary);">設計部</div>
+    </button>
+    <button class="dept-btn" data-dept="PD" onclick="selectDept('PD')" style="padding: 14px 10px; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); cursor: pointer; text-align: left;">
+      <div style="font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); margin-bottom: 3px; font-family: var(--font-mono);">PD</div>
+      <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary);">採購部</div>
+    </button>
+    <button class="dept-btn" data-dept="FD" onclick="selectDept('FD')" style="padding: 14px 10px; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); cursor: pointer; text-align: left;">
+      <div style="font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); margin-bottom: 3px; font-family: var(--font-mono);">FD</div>
+      <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary);">行政會計</div>
+    </button>
+    <button class="dept-btn" data-dept="PCM" onclick="selectDept('PCM')" style="padding: 14px 10px; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); cursor: pointer; text-align: left;">
+      <div style="font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); margin-bottom: 3px; font-family: var(--font-mono);">PCM</div>
+      <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary);">工務現場</div>
+    </button>
+    <button class="dept-btn" data-dept="OPS" onclick="selectDept('OPS')" style="padding: 14px 10px; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); cursor: pointer; text-align: left;">
+      <div style="font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); margin-bottom: 3px; font-family: var(--font-mono);">OPS</div>
+      <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary);">營運整合管理部</div>
+    </button>
+  </div>
+</div>
+
+<div id="feature-section" style="display: none;">
+
+  <!-- 步驟二：功能選擇 -->
+  <div style="border-top: 0.5px solid var(--color-border-tertiary); padding-top: 1.5rem; margin-bottom: 1.5rem;">
+    <p style="font-size: 12px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px;">步驟二：點選你需要的功能</p>
+    <p style="font-size: 12px; color: var(--color-text-tertiary); margin-bottom: 10px;">可複選 · 勾選順序即為優先順序 · 點一下勾選，再點一下取消</p>
+    <div id="feat-summary" style="display:none; margin-bottom: 12px; padding: 10px 14px; border-radius: var(--border-radius-md); background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary);">
+      <div style="font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 6px; letter-spacing: 0.05em;">你目前的功能優先順序</div>
+      <div id="feat-order" style="display: flex; flex-direction: column; gap: 4px;"></div>
+    </div>
+    <div id="feature-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+  </div>
+
+  <!-- 步驟三：痛點（只有 PM 和 OPS 顯示） -->
+  <div id="pain-section" style="display: none; border-top: 0.5px solid var(--color-border-tertiary); padding-top: 1.5rem; margin-bottom: 1.5rem;">
+    <p style="font-size: 12px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px;">步驟三：目前最大的痛點是？</p>
+    <p style="font-size: 12px; color: var(--color-text-tertiary); margin-bottom: 10px;">可複選 · 勾選順序即為嚴重程度排序 · 點一下勾選，再點一下取消</p>
+    <div id="pain-summary" style="display:none; margin-bottom: 12px; padding: 10px 14px; border-radius: var(--border-radius-md); background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary);">
+      <div style="font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 6px; letter-spacing: 0.05em;">你目前的痛點排序</div>
+      <div id="pain-order" style="display: flex; flex-direction: column; gap: 4px;"></div>
+    </div>
+    <div id="pain-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+  </div>
+
+  <!-- 備註 -->
+  <div style="border-top: 0.5px solid var(--color-border-tertiary); padding-top: 1.5rem; margin-bottom: 1.5rem;">
+    <p style="font-size: 12px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px;" id="notes-step-label">步驟三：備註 / 額外需求</p>
+    <p style="font-size: 12px; color: var(--color-text-tertiary); margin-bottom: 10px;">有什麼想法或特別需求，自由填寫（不保證許願成功，但會盡力向廠商溝通）</p>
+    <textarea id="notes" placeholder="例如：我希望可以看到某某資訊、或是希望某個欄位可以這樣用..." style="width: 100%; min-height: 90px; padding: 10px 12px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); color: var(--color-text-primary); font-size: 13px; line-height: 1.6; resize: vertical; font-family: var(--font-sans);"></textarea>
+  </div>
+
+  <button onclick="submitForm()" style="width: 100%; padding: 14px; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); cursor: pointer; font-size: 14px; font-weight: 500; color: var(--color-text-primary);">
+    送出我的需求 ↗
+  </button>
+</div>
+
+<div id="result-section" style="display: none; padding: 1.5rem; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-secondary);">
+  <div style="font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px;">已收到！感謝填寫</div>
+  <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1.5rem;">以下是你的填寫摘要，請截圖後傳給營運整合彙整。</div>
+  <div id="result-content"></div>
+  <div style="margin-top: 1.5rem; border-top: 0.5px solid var(--color-border-tertiary); padding-top: 1rem;">
+    <button onclick="resetForm()" style="padding: 10px 20px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); cursor: pointer; font-size: 13px; color: var(--color-text-secondary);">重填 / 換部門填寫</button>
+  </div>
+</div>
+
+</div>
+
+<style>
+.dept-btn:hover { background: var(--color-background-secondary) !important; }
+.dept-btn.selected { border: 1.5px solid var(--color-border-info) !important; background: var(--color-background-info) !important; }
+.dept-btn.selected div { color: var(--color-text-info) !important; }
+
+.sel-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px; border-radius: var(--border-radius-md);
+  border: 0.5px solid var(--color-border-tertiary);
+  background: var(--color-background-primary);
+  cursor: pointer; position: relative; user-select: none;
+}
+.sel-item:hover { border-color: var(--color-border-secondary); }
+.sel-item.checked { border-color: var(--color-border-info); background: var(--color-background-info); }
+.sel-item.checked .item-name { color: var(--color-text-info); }
+.sel-item.pain-checked { border-color: var(--color-border-warning); background: var(--color-background-warning); }
+.sel-item.pain-checked .item-name { color: var(--color-text-warning); }
+
+.item-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+.item-desc { font-size: 11px; color: var(--color-text-secondary); line-height: 1.5; }
+
+.pri-badge {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  min-width: 24px; height: 24px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 500; flex-shrink: 0;
+}
+.pri-badge.feat-badge { background: var(--color-background-info); color: var(--color-text-info); }
+.pri-badge.pain-badge { background: var(--color-background-warning); color: var(--color-text-warning); }
+
+.order-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-text-primary); }
+.order-num {
+  min-width: 20px; height: 20px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 500; flex-shrink: 0;
+}
+.order-num.feat { background: var(--color-background-info); color: var(--color-text-info); }
+.order-num.pain { background: var(--color-background-warning); color: var(--color-text-warning); }
+</style>
+
+<script>
+const SHOW_PAIN = ['PM', 'OPS'];
+
+const deptData = {
+  PM: {
+    label: '設計總監 · 專案經理',
+    features: [
+      { id: 'crm', name: 'CRM 客戶管理', desc: '一個地方看所有客戶資料、聯絡人、業主聯絡窗口、公司抬頭' },
+      { id: 'project', name: '專案立案頁面', desc: '新案件進來時 PM 填寫：案件名稱、地址、進場完工日、是否需施工申請' },
+      { id: 'gantt_design', name: '設計階段甘特圖', desc: '提案、修正、材料確認、簽核的時程追蹤，含內部版與客戶版' },
+      { id: 'gantt_const', name: '工程階段甘特圖', desc: '施工各工種進場時程、付款節點標記，含內部版與客戶版' },
+      { id: 'board', name: '管理層看板（Board）', desc: '一眼看到所有案件目前在哪個階段，有哪些待審批項目' },
+      { id: 'notify_new', name: '新案自動通知', desc: '立案後，採購部與行政會計自動收到通知，不需 PM 另外傳話' },
+      { id: 'contract', name: '合約文件管理', desc: '客戶合約與廠商合約分開管理，版本控管，可上傳附件' },
+      { id: 'approval', name: '審批下拉機制', desc: '下拉選擇「核准 / 退回」，相關人員自動收到通知' },
+    ],
+    pains: [
+      { id: 'p1', name: '資訊分散在 LINE，很難追蹤', desc: '重要訊息容易被洗掉，找資料要翻很久' },
+      { id: 'p2', name: '跨部門溝通重複確認，耗時', desc: '同一件事要問好幾個人，每次都要重新說明' },
+      { id: 'p3', name: '找不到最新版文件或紀錄', desc: '版本太多，不確定哪份是最終版' },
+      { id: 'p4', name: '不確定各案件目前進度到哪', desc: '要掌握進度只能靠問人或靠記憶' },
+      { id: 'p5', name: '審批流程沒有系統支撐，靠記憶', desc: '核准或退回沒有紀錄，事後說不清楚' },
+    ]
+  },
+  ID: {
+    label: '設計部',
+    features: [
+      { id: 'client_db', name: '客戶資料庫查閱', desc: '看到當案客戶的所有需求、確認紀錄、材料規格，不用每次重新問 PM' },
+      { id: 'design_board', name: '設計進度看板', desc: '提案、施工圖、材料確認、客戶簽核各階段的狀態一覽' },
+      { id: 'material', name: '材料 · 色彩計畫管理', desc: '樣品核對、品規確認、版本控管，讓採購部知道目前確認狀態' },
+      { id: 'site_report', name: '工務協作介面（設計師視角）', desc: '材料進場時程、設計確認節點、現場與圖面不符的修正回報' },
+      { id: 'catalog', name: '產品型錄庫', desc: '查看材料型錄、廠商提供的樣品資料，連結 Google Drive 開啟' },
+      { id: 'version', name: '版本控管 · 文件歸檔', desc: '確保大家拿到的是最新版設計圖，舊版自動標記' },
+      { id: 'task', name: '任務追蹤 · 待辦提醒', desc: '自己的待辦清單、截止日提醒，避免漏掉確認項目' },
+    ],
+    pains: []
+  },
+  PD: {
+    label: '採購部',
+    features: [
+      { id: 'vendor_db', name: '廠商資料庫', desc: '廠商名稱、工種類別、聯絡人、電話、評級，由採購主導維護' },
+      { id: 'vendor_contact', name: '廠商聯絡人管理', desc: '每家廠商的聯絡人姓名、電話、職稱，可依工種搜尋' },
+      { id: 'payment_main', name: '付款主表', desc: '各案件廠商應付款項、撥款日、請款日的整體追蹤表' },
+      { id: 'pending_invoice', name: '結案待請款清單', desc: '已發包但還沒收到請款單的廠商清單，提醒催款或標記免請款' },
+      { id: 'catalog_manage', name: '產品型錄庫管理', desc: '維護材料型錄索引，連結 Google Drive，讓設計師可以查閱' },
+      { id: 'site_pd', name: '工務協作介面（採購視角）', desc: '廠商進場時程、發包狀態，外勤人員可以查廠商聯繫方式' },
+      { id: 'price_compare', name: '詢價比價記錄', desc: '各工種的詢價記錄、比價分析表，與議價結果存檔' },
+      { id: 'notify_case', name: '新案通知', desc: '收到 PM 立案通知時，看到案件基本資訊與採購需求摘要' },
+    ],
+    pains: []
+  },
+  FD: {
+    label: '行政會計',
+    features: [
+      { id: 'payment_milestone', name: '四大付款節點儀表板', desc: '訂金30%→輕鋼架30%→油漆30%→尾款10%，現場回報達標後系統自動通知，不用問人' },
+      { id: 'contract_mgmt', name: '合約文件管理', desc: '客戶合約與廠商合約分開建檔，版本控管，可上傳附件' },
+      { id: 'closure_track', name: '結案客戶追蹤', desc: '尾款催收狀態、驗收簽核紀錄、保固期追蹤，一個地方看完' },
+      { id: 'new_notify', name: '新案自動通知', desc: 'PM 立案後自動收到通知，知道有新案件需要處理合約與開票' },
+      { id: 'vendor_invoice', name: '廠商請款核對', desc: '廠商送來的請款單與發包金額比對，確認是否符合合約' },
+      { id: 'cost_report', name: '成本分析表', desc: '預算與實際花費比對，結案時產出最終成本報告' },
+      { id: 'receipt_track', name: '客戶收款追蹤', desc: '各案件各期款項是否已到帳，逾期未收款的提醒' },
+      { id: 'admin_misc', name: '行政庶務管理', desc: '訂購、排程、公司公告、行政雜項的追蹤管理' },
+    ],
+    pains: []
+  },
+  PCM: {
+    label: '工務現場',
+    features: [
+      { id: 'progress_input', name: '每日工進回報', desc: '每天填寫今天完成了哪些工項，系統自動更新進度表，不用等人來問' },
+      { id: 'vendor_query', name: '廠商聯繫資訊查詢', desc: '現場可以直接查廠商電話、聯絡人，不用打電話回辦公室問' },
+      { id: 'schedule', name: '工班進場時程', desc: '看到各工種預計進場日期，方便現場協調排程' },
+      { id: 'issue_report', name: '現場問題回報', desc: '遇到圖面與現場不符、材料有問題時，可以即時回報並附照片' },
+      { id: 'spec_check', name: '當案材質規格查閱', desc: '查看當案使用的材料規格、品牌，確認與施工圖一致' },
+      { id: 'drawing', name: '發包圖查閱', desc: '現場可以直接查看最新版的施工圖，不用再回辦公室拿' },
+      { id: 'defect', name: '缺失清單管理', desc: '驗收時的缺失項目登記，改善後可以標記完成' },
+    ],
+    pains: []
+  },
+  OPS: {
+    label: '營運整合管理部',
+    features: [
+      { id: 'system_overview', name: '專案系統總覽', desc: '看到所有案件目前的系統使用狀態、廠商建置進度、異常記錄' },
+      { id: 'task_track', name: '跨部門任務追蹤', desc: '各部門的待辦事項、逾期任務、完成狀態的整體彙整' },
+      { id: 'sop_mgmt', name: 'SOP 文件版本管理', desc: 'SOP 手冊版本控管、各部門表單的最新版維護' },
+      { id: 'flow_improve', name: '流程優化紀錄', desc: '問題提報、改善追蹤、會議記錄的彙整存檔' },
+      { id: 'dept_support', name: '各部門系統支援', desc: '各角色在使用 Notion 時的問題收集與解決狀態追蹤' },
+      { id: 'announce', name: '公告區管理', desc: '公司內部公告的發布與歸檔，確保所有人看到最新通知' },
+      { id: 'onboard', name: '新人教育訓練資源', desc: '新人上手所需的系統說明、操作指南的整理維護' },
+      { id: 'report', name: '週報 · 進度彙整', desc: '各部門進度的彙整，定期向管理層提報系統運作狀況' },
+    ],
+    pains: [
+      { id: 'op1', name: '各部門任務沒有統一追蹤，容易漏接', desc: '不知道哪些事情還沒處理完' },
+      { id: 'op2', name: 'SOP 版本太多，不知道哪份最新', desc: '同仁拿到的可能是舊版流程' },
+      { id: 'op3', name: '系統問題沒有回報管道，靠口頭傳達', desc: '問題無法被追蹤與改善' },
+      { id: 'op4', name: '公告沒有統一平台，資訊分散', desc: '同仁不一定知道最新通知' },
+      { id: 'op5', name: '難以掌握整體系統的使用狀況', desc: '不清楚各部門的實際操作情形' },
+    ]
+  }
+};
+
+let selectedDept = null;
+let featOrder = [];
+let painOrder = [];
+
+function selectDept(dept) {
+  selectedDept = dept;
+  featOrder = [];
+  painOrder = [];
+  document.querySelectorAll('.dept-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelector(`[data-dept="${dept}"]`).classList.add('selected');
+  renderAll(dept);
+  document.getElementById('feature-section').style.display = 'block';
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('notes').value = '';
+}
+
+function renderAll(dept) {
+  const data = deptData[dept];
+
+  const fl = document.getElementById('feature-list');
+  fl.innerHTML = '';
+  data.features.forEach(f => {
+    const div = document.createElement('div');
+    div.className = 'sel-item';
+    div.id = 'feat-' + f.id;
+    div.onclick = () => toggleItem(f.id, 'feat');
+    div.innerHTML = `<div style="flex:1"><div class="item-name">${f.name}</div><div class="item-desc">${f.desc}</div></div>
+      <div class="pri-badge feat-badge" id="fbadge-${f.id}" style="display:none;"></div>`;
+    fl.appendChild(div);
+  });
+  updateSummary('feat');
+
+  const showPain = SHOW_PAIN.includes(dept) && data.pains.length > 0;
+  const painSec = document.getElementById('pain-section');
+  painSec.style.display = showPain ? 'block' : 'none';
+  document.getElementById('notes-step-label').textContent = showPain ? '步驟四：備註 / 額外需求' : '步驟三：備註 / 額外需求';
+
+  if (showPain) {
+    const pl = document.getElementById('pain-list');
+    pl.innerHTML = '';
+    data.pains.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'sel-item';
+      div.id = 'pain-' + p.id;
+      div.onclick = () => toggleItem(p.id, 'pain');
+      div.innerHTML = `<div style="flex:1"><div class="item-name">${p.name}</div><div class="item-desc">${p.desc}</div></div>
+        <div class="pri-badge pain-badge" id="pbadge-${p.id}" style="display:none;"></div>`;
+      pl.appendChild(div);
+    });
+    updateSummary('pain');
+  }
+}
+
+function toggleItem(id, type) {
+  const order = type === 'feat' ? featOrder : painOrder;
+  const checkedClass = type === 'feat' ? 'checked' : 'pain-checked';
+  const prefix = type === 'feat' ? 'feat-' : 'pain-';
+  const badgePrefix = type === 'feat' ? 'fbadge-' : 'pbadge-';
+  const el = document.getElementById(prefix + id);
+  const badge = document.getElementById(badgePrefix + id);
+  const idx = order.indexOf(id);
+  if (idx >= 0) {
+    order.splice(idx, 1);
+    el.classList.remove(checkedClass);
+    badge.style.display = 'none';
+    refreshBadges(type);
+  } else {
+    order.push(id);
+    el.classList.add(checkedClass);
+    badge.style.display = 'flex';
+    badge.textContent = order.length;
+  }
+  updateSummary(type);
+}
+
+function refreshBadges(type) {
+  const order = type === 'feat' ? featOrder : painOrder;
+  const badgePrefix = type === 'feat' ? 'fbadge-' : 'pbadge-';
+  order.forEach((id, i) => {
+    const b = document.getElementById(badgePrefix + id);
+    if (b) { b.textContent = i + 1; b.style.display = 'flex'; }
+  });
+}
+
+function updateSummary(type) {
+  const order = type === 'feat' ? featOrder : painOrder;
+  const summaryId = type === 'feat' ? 'feat-summary' : 'pain-summary';
+  const orderId = type === 'feat' ? 'feat-order' : 'pain-order';
+  const numClass = type === 'feat' ? 'feat' : 'pain';
+  const summary = document.getElementById(summaryId);
+  const orderDiv = document.getElementById(orderId);
+  if (!summary) return;
+  if (order.length === 0) { summary.style.display = 'none'; return; }
+  summary.style.display = 'block';
+  const data = deptData[selectedDept];
+  const items = type === 'feat' ? data.features : data.pains;
+  orderDiv.innerHTML = order.map((id, i) => {
+    const item = items.find(x => x.id === id);
+    return `<div class="order-row"><span class="order-num ${numClass}">${i+1}</span><span>${item ? item.name : id}</span></div>`;
+  }).join('');
+}
+
+function submitForm() {
+  if (!selectedDept) { alert('請先選擇部門'); return; }
+  if (featOrder.length === 0) { alert('請至少勾選一個功能'); return; }
+  const data = deptData[selectedDept];
+  const notes = document.getElementById('notes').value.trim();
+  const now = new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+  let html = `<div style="margin-bottom:14px;padding-bottom:12px;border-bottom:0.5px solid var(--color-border-tertiary);">
+    <div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:3px;">部門 / 角色</div>
+    <div style="font-size:14px;font-weight:500;">${data.label}（${selectedDept}）</div>
+  </div>`;
+
+  html += `<div style="margin-bottom:14px;padding-bottom:12px;border-bottom:0.5px solid var(--color-border-tertiary);">
+    <div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:8px;">功能需求（依優先順序，共 ${featOrder.length} 項）</div>
+    <div style="display:flex;flex-direction:column;gap:5px;">`;
+  featOrder.forEach((id, i) => {
+    const f = data.features.find(x => x.id === id);
+    if (!f) return;
+    html += `<div style="display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:var(--border-radius-md);background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);">
+      <span style="min-width:22px;height:22px;border-radius:11px;background:var(--color-background-info);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--color-text-info);flex-shrink:0;">${i+1}</span>
+      <div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">${f.name}</div><div style="font-size:11px;color:var(--color-text-secondary);">${f.desc}</div></div>
+    </div>`;
+  });
+  html += '</div></div>';
+
+  if (SHOW_PAIN.includes(selectedDept) && painOrder.length > 0) {
+    html += `<div style="margin-bottom:14px;padding-bottom:12px;border-bottom:0.5px solid var(--color-border-tertiary);">
+      <div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:8px;">痛點排序（最嚴重→次要，共 ${painOrder.length} 項）</div>
+      <div style="display:flex;flex-direction:column;gap:5px;">`;
+    painOrder.forEach((id, i) => {
+      const p = data.pains.find(x => x.id === id);
+      if (!p) return;
+      html += `<div style="display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:var(--border-radius-md);background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);">
+        <span style="min-width:22px;height:22px;border-radius:11px;background:var(--color-background-warning);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--color-text-warning);flex-shrink:0;">${i+1}</span>
+        <div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">${p.name}</div><div style="font-size:11px;color:var(--color-text-secondary);">${p.desc}</div></div>
+      </div>`;
+    });
+    html += '</div></div>';
+  }
+
+  if (notes) {
+    html += `<div style="margin-bottom:14px;padding-bottom:12px;border-bottom:0.5px solid var(--color-border-tertiary);">
+      <div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:3px;">備註 / 額外需求</div>
+      <div style="font-size:13px;line-height:1.6;">${notes}</div>
+    </div>`;
+  }
+
+  html += `<div style="font-size:11px;color:var(--color-text-tertiary);">填寫時間：${now}</div>`;
+
+  document.getElementById('result-content').innerHTML = html;
+  document.getElementById('feature-section').style.display = 'none';
+  document.getElementById('result-section').style.display = 'block';
+}
+
+function resetForm() {
+  selectedDept = null;
+  featOrder = [];
+  painOrder = [];
+  document.querySelectorAll('.dept-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('notes').value = '';
+  document.getElementById('feature-section').style.display = 'none';
+  document.getElementById('result-section').style.display = 'none';
+}
+</script>
